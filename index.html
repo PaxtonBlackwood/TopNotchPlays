@@ -45,7 +45,7 @@ a:focus-visible{outline:3px solid #ffd02e;outline-offset:3px}
 .row{display:flex;flex-wrap:wrap;gap:12px}
 </style>
 <header class="hero">
-  <nav aria-label="Main"><a class="mark" href="#top" id="top">Top Notch</a><a href="#next">Coming up</a><a href="#shows">Shows</a><a href="#shorts">Shorts</a><a href="#discord">Discord</a></nav>
+  <nav aria-label="Main"><a class="mark" href="#top" id="top">Top Notch</a><a href="#next">Coming up</a><a href="#shows">Shows</a><a href="#wall">Bad decisions</a><a href="#shorts">Shorts</a><a href="#discord">Discord</a></nav>
   <div class="say">
     <h1>Top Notch</h1>
     <p>I build towns, farms and ski resorts in games. I am not good with money.</p>
@@ -69,6 +69,19 @@ a:focus-visible{outline:3px solid #ffd02e;outline-offset:3px}
 </div></section>
 
 <style>
+.start{position:relative;color:#fff;background:#0b232b url(start.webp) 60% 50%/cover;min-height:clamp(440px,42vw,640px);display:grid;align-items:center}
+.start::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#06161ce8,#06161cb8 34%,#06161c00 68%)}
+.start .in{position:relative;width:100%}.start .in>*{max-width:470px}
+.start h2{font-size:clamp(40px,5.4vw,68px)}.start p{margin:16px 0 24px;font-size:19px}
+@media(max-width:860px){.start{background-size:max(100%,533px) auto;background-position:62% 0;background-repeat:no-repeat;padding-top:max(250px,50vw);min-height:0}.start::before{background:linear-gradient(#0b232b00 max(140px,30vw),#0b232b max(292px,54vw))}}
+</style>
+<section class="band start" id="start"><div class="in">
+  <h2>New here? Start with Nowhere</h2>
+  <p>It's a real town in the game. It had 50 people and I had $20 million, so I decided to turn it into the biggest city on the map. You don't need to know the game. You just need to enjoy watching money disappear.</p>
+  <a class="btn" href="https://www.youtube.com/watch?v=Zu5eaQepGUw">Watch Episode 1 (16 minutes)</a>
+</div></section>
+
+<style>
 .show{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,5vw,72px);align-items:center}
 .show+.show{margin-top:clamp(48px,7vw,96px)}
 .show .pic{border-radius:8px;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
@@ -89,6 +102,30 @@ a:focus-visible{outline:3px solid #ffd02e;outline-offset:3px}
     <div><h2>Going Downhill</h2><p class="game">Ski-E-O!</p><p>I bought a mountain in Colorado. I have never skied. The plan is a legendary ski resort, and the plan is already in trouble.</p><ul class="eps" id="e-downhill"></ul></div></article>
   <article class="show"><img class="pic" src="rock-bottom-1.jpg" width="800" height="450" loading="lazy" alt="Thumbnail for Rock Bottom Episode 1, showing a row of borrowed farm machines">
     <div><h2>Rock Bottom</h2><p class="game">Farming Simulator 25</p><p>No cash, a mountain of debt and a helper named Harold who should not be trusted with a tractor.</p><ul class="eps" id="e-rock"></ul></div></article>
+</div></section>
+
+<style>
+.wall{border-top:1px solid var(--line)}
+.wall .sum{font:400 clamp(60px,15.5vw,210px)/1 Anton,Impact,sans-serif;color:var(--red);margin:14px 0 10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wall ol{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;border-top:2px solid var(--ink)}
+.wall li a{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) auto;gap:6px 32px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.wall .cost b{display:block;font:400 34px/1.05 Anton,Impact,sans-serif;color:var(--red)}.wall .cost span,.wall .where{color:var(--soft);font-size:16px;font-weight:600}
+.wall .did b{display:block;font-size:21px;line-height:1.3}.wall .where{text-align:right}
+.wall .where u{display:block;color:var(--ink);text-underline-offset:4px}
+.wall li a:hover .did b{text-decoration:underline;text-underline-offset:4px}
+.wall .btn{margin-top:26px;border:0;font-size:17px;font-family:inherit;cursor:pointer}.wall .btn:focus-visible{outline:3px solid #ffd02e;outline-offset:3px}
+.wall .btn[hidden]{display:none}.wall .miss{margin-top:26px}
+:root[data-theme=dark] :is(.wall .sum,.wall .cost b){color:#ff4d57}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.wall .sum,.wall .cost b){color:#ff4d57}}
+@media(max-width:940px){.wall li a{grid-template-columns:minmax(0,1fr)}.wall .where{text-align:left}.wall .where u{display:inline;margin-right:.5em}.wall .cost{display:flex;gap:10px;align-items:baseline}}
+</style>
+<section class="band wall" id="wall"><div class="in">
+  <h2>The Wall of Bad Decisions</h2>
+  <div class="sum" id="sum">$17,030,000</div>
+  <p>That's how much game money I've spent on, or been fined for, things I should have thought about first. Loans aren't in there, because technically I have to give those back.</p>
+  <ol id="bad"></ol>
+  <button class="btn" id="more" type="button" hidden>Show all of them</button>
+  <p class="miss">Did I miss one? <a href="https://discord.gg/6kS8AuM8Pj">Tell me on Discord</a>. I'll probably deserve it.</p>
 </div></section>
 
 <style>
@@ -139,6 +176,20 @@ const V=[
 ];
 const SH=[{t:'How to get out of debt in 4 easy steps',g:'Transport Fever 3',id:'ZpdeHYxgaCY',live:'2026-12-30T12:00:00-05:00'},{t:'The fastest way to lose $18 million',g:'Transport Fever 3',id:'wGJYQThDowU',live:'2026-12-29T12:00:00-05:00'},{t:'He tried to leave, but he\'s a good boy!',g:'Farming Simulator 25',id:'zllO1CmaeVk'},{t:'How much is this tree worth?!',g:'Farming Simulator 25',id:'XGKmSDBPGpQ'},{t:'You won\'t believe the state of this tractor',g:'Farming Simulator 25',id:'XKNZCELQcaY'},{t:'I didn\'t make it in time',g:'Transport Fever 3',id:'36ySmSzd6TU'}];
 const POP=[['When we started',50],['After Episode 1',80],['After Episode 2',144],['After Episode 3',230,'2026-12-29T18:00:00-05:00'],['After Episode 4',380,'2026-12-31T18:00:00-05:00']].filter(p=>!p[2]||Date.parse(p[2])<=Date.now()),top=POP.at(-1)[1];
+// The Wall. e is show + episode, at is seconds into the video, cost adds to the big number (leave it out for loans and things without a price). Entries appear when their episode is live.
+const BAD=[
+ {e:'rock1',at:108,p:'$250,000',w:'borrowed',t:'Started a farm with nothing',q:'Zero dollars, a quarter of a million in debt and one very tired combine.'},
+ {e:'rock1',at:1127,p:'My patience',w:'gone',t:'Hired Harold',q:'One helper. He drove off while I was still unloading.'},
+ {e:'nowhere2',at:602,p:'$11.7 million',w:'gone',cost:11700000,t:'Built a train I couldn\'t afford',q:'It goes to Fort Pierce. I\'m sure Fort Pierce is lovely.'},
+ {e:'nowhere2',at:1172,p:'$5.33 million',w:'in fines',cost:5330000,t:'Took a sawmill deal and missed it',q:'The logs were moving. Apparently not fast enough.'},
+ {e:'downhill1',at:43,p:'Free',w:'still embarrassing',t:'Misspelled my own ski resort',q:'Welcome to Mountian Top. I didn\'t notice until the video was done.'},
+ {e:'downhill1',at:357,p:'$24,279',w:'gone',cost:24279,t:'Flattened one spot on a mountain',q:'It turns out mountains are bumpy.'},
+ {e:'downhill1',at:1064,p:'$49,000',w:'gone',cost:49000,t:'Upgraded the ski lift',q:'I said it was probably a huge mistake. Then I did it anyway.'},
+ {e:'nowhere3',at:844,p:'$20 million',w:'borrowed',t:'Took the biggest loan they had',q:'I had $15,068 left. The bank did not ask questions.'},
+ {e:'nowhere4',at:25,p:'$21,000',w:'every year',t:'Kept paying for a station nobody used',q:'I forgot it existed. The bill did not.'},
+ {e:'nowhere4',at:935,p:'Bricks',w:'all of them',t:'Deleted the wrong line',q:'Queen City used to get bricks. Sorry, Queen City.'},
+ {e:'nowhere4',at:1176,p:'My pride',w:'gone',t:'Blocked my own trains',q:'Two trains, one track, nobody moving. I put those signals there.'}
+];
 const N={nowhere:'Welcome to Nowhere',downhill:'Going Downhill',rock:'Rock Bottom'};
 const $=i=>document.getElementById(i),E=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 const now=Date.now(),out=V.filter(v=>Date.parse(v.live)<=now),soon=V.filter(v=>Date.parse(v.live)>now).sort((a,b)=>Date.parse(a.live)-Date.parse(b.live));
@@ -151,6 +202,11 @@ const last=out.sort((a,b)=>Date.parse(b.live)-Date.parse(a.live))[0];if(last)$('
 if(soon.length){const v=soon[0];$('when').textContent=f(v,{weekday:'long',hour:'numeric',minute:'2-digit'});$('what').textContent=N[v.s]+', Episode '+v.n+'. '+f(v,{month:'long',day:'numeric'})+', Eastern time.';
   $('soon').replaceChildren(...soon.slice(0,4).map(v=>{const li=E('li');li.append(E('span',f(v,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})),E('b',N[v.s]+', Episode '+v.n));return li}))}
 for(const [l,n] of POP){const d=E('div'),i=E('i',n);i.style.width=n/top*100+'%';const w=E('span');w.append(i);d.append(E('span',l),w);$('bars').append(d)}
+const bad=BAD.map(b=>({...b,v:out.find(v=>v.s+v.n===b.e)})).filter(b=>b.v).reverse();
+$('sum').textContent='$'+bad.reduce((n,b)=>n+(b.cost||0),0).toLocaleString('en-US');
+bad.forEach((b,i)=>{const li=E('li'),a=E('a'),c=E('span',null,'cost'),d=E('span',null,'did'),w=E('span',null,'where');a.href=url(b.v)+'&t='+b.at+'s';
+  c.append(E('b',b.p),E('span',b.w));d.append(E('b',b.t),E('span',b.q));w.append(E('u','Watch it happen'),N[b.v.s]+', Ep. '+b.v.n);a.append(c,d,w);li.append(a);li.hidden=i>7;$('bad').append(li)});
+if(bad.length>8){$('more').hidden=false;$('more').onclick=()=>{for(const li of $('bad').children)li.hidden=false;$('more').hidden=true;$('bad').children[8].firstChild.focus()}}
 for(const s of SH.filter(s=>!s.live||Date.parse(s.live)<=now).slice(0,4)){const li=E('li'),a=E('a');a.href=YT+'shorts/'+s.id;a.append(E('b',s.t),E('span',s.g));a.firstChild.style.fontWeight=400;li.append(a);$('sh').append(li)}
 }
 </script>
