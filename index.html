@@ -172,10 +172,11 @@ const V=[
  {s:'nowhere',n:2,t:'Nowhere Got Its First Train... and I\'m Going Broke',d:'24 min',live:'2026-12-26T18:00:00-05:00',id:'YN7LzKu6ehU'},
  {s:'downhill',n:1,t:'I Can\'t Ski, So I Built a Ski Resort',d:'22 min',live:'2026-12-28T18:00:00-05:00',id:'kVm1s8E1QQk'},
  {s:'nowhere',n:3,t:'The Most Dangerous Loan I\'ve Ever Taken',d:'28 min',live:'2026-12-29T18:00:00-05:00',id:'TY9WNICP7xM'},
- {s:'nowhere',n:4,t:'My Bad Decisions Somehow Made Me Rich',d:'29 min',live:'2026-12-31T18:00:00-05:00',id:'KTOlHF_t_Bk'}
+ {s:'nowhere',n:4,t:'My Bad Decisions Somehow Made Me Rich',d:'29 min',live:'2026-12-31T18:00:00-05:00',id:'KTOlHF_t_Bk'},
+ {s:'nowhere',n:5,t:'This Idea Is So Dumb It Might Actually Work',d:'26 min',live:'2027-01-05T18:00:00-05:00',id:'nk_mLJfdzxY'}
 ];
 const SH=[{t:'Forget skiing, these waffles are elite',g:'Ski-E-O!',id:'v1fNcXemEUE',live:'2027-01-03T12:00:00-05:00'},{t:'When you realize you\'re the bad traffic manager',g:'Transport Fever 3',id:'K-Z7MD_qtzw',live:'2027-01-02T12:00:00-05:00'},{t:'How to get out of debt in 4 easy steps',g:'Transport Fever 3',id:'ZpdeHYxgaCY',live:'2026-12-30T12:00:00-05:00'},{t:'The fastest way to lose $18 million',g:'Transport Fever 3',id:'wGJYQThDowU',live:'2026-12-29T12:00:00-05:00'},{t:'He tried to leave, but he\'s a good boy!',g:'Farming Simulator 25',id:'zllO1CmaeVk'},{t:'How much is this tree worth?!',g:'Farming Simulator 25',id:'XGKmSDBPGpQ'},{t:'You won\'t believe the state of this tractor',g:'Farming Simulator 25',id:'XKNZCELQcaY'},{t:'I didn\'t make it in time',g:'Transport Fever 3',id:'36ySmSzd6TU'}];
-const POP=[['When we started',50],['After Episode 1',80],['After Episode 2',144],['After Episode 3',230,'2026-12-29T18:00:00-05:00'],['After Episode 4',380,'2026-12-31T18:00:00-05:00']].filter(p=>!p[2]||Date.parse(p[2])<=Date.now()),top=POP.at(-1)[1];
+const POP=[['When we started',50],['After Episode 1',80],['After Episode 2',144],['After Episode 3',230,'2026-12-29T18:00:00-05:00'],['After Episode 4',380,'2026-12-31T18:00:00-05:00'],['After Episode 5',506,'2027-01-05T18:00:00-05:00']].filter(p=>!p[2]||Date.parse(p[2])<=Date.now()),top=POP.at(-1)[1];
 // The Wall. e is show + episode, at is seconds into the video, cost adds to the big number (leave it out for loans and things without a price). Entries appear when their episode is live.
 const BAD=[
  {e:'rock1',at:108,p:'$250,000',w:'borrowed',t:'Started a farm with nothing',q:'Zero dollars, a quarter of a million in debt and one very tired combine.'},
@@ -188,7 +189,10 @@ const BAD=[
  {e:'nowhere3',at:844,p:'$20 million',w:'borrowed',t:'Took the biggest loan they had',q:'I had $15,068 left. The bank did not ask questions.'},
  {e:'nowhere4',at:25,p:'$21,000',w:'every year',t:'Kept paying for a station nobody used',q:'I forgot it existed. The bill did not.'},
  {e:'nowhere4',at:935,p:'Bricks',w:'all of them',t:'Deleted the wrong line',q:'Queen City used to get bricks. Sorry, Queen City.'},
- {e:'nowhere4',at:1176,p:'My pride',w:'gone',t:'Blocked my own trains',q:'Two trains, one track, nobody moving. I put those signals there.'}
+ {e:'nowhere4',at:1176,p:'My pride',w:'gone',t:'Blocked my own trains',q:'Two trains, one track, nobody moving. I put those signals there.'},
+ {e:'nowhere5',at:287,p:'$14.2 million',w:'gone',cost:14200000,t:'Built another train line',q:'I said it was because I\'m an idiot. That is a direct quote.'},
+ {e:'nowhere5',at:467,p:'My standards',w:'gone',t:'Built the ugliest railroad on the map',q:'It looks ridiculously stupid. It\'s fine. Everything\'s fine.'},
+ {e:'nowhere5',at:1219,p:'0 bottles',w:'delivered',t:'Shipped wheat by train to make booze',q:'It\'s so dumb it might work. The town is still thirsty.'}
 ];
 const N={nowhere:'Welcome to Nowhere',downhill:'Going Downhill',rock:'Rock Bottom'};
 const $=i=>document.getElementById(i),E=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
